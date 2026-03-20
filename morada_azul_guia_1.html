@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morada Azul — Guia do Hóspede</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-light: #dbeafe;
+    --blue-mid: #3b82f6;
+    --blue-deep: #1e3a5f;
+    --cream: #faf8f4;
+    --warm-white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #8898aa;
+    --border: #e8e4dc;
+    --amber-light: #fef3c7;
+    --amber-dark: #92400e;
+    --teal-light: #d1fae5;
+    --teal-dark: #065f46;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--warm-white);
+    min-height: 100vh;
+    box-shadow: 0 0 60px rgba(0,0,0,0.06);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blue-deep);
+    padding: 3.5rem 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .logo-area {}
+
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .header-badge {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .welcome-block {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.75rem;
+  }
+
+  .welcome-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  .address-line {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .address-line svg { opacity: 0.5; }
+
+  /* CONTENT */
+  .content { padding: 0 3rem 3rem; }
+
+  /* SECTION */
+  .section { margin-top: 2.5rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* CARDS */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.625rem;
+    background: var(--warm-white);
+  }
+
+  .card-inner {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .card-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .card-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .card-text strong {
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  /* GRID */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .info-tile {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+
+  .info-tile-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .info-tile-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .info-tile-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  /* NOTE */
+  .note {
+    border-radius: 10px;
+    padding: 0.875rem 1.1rem;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-top: 0.625rem;
+    font-weight: 300;
+  }
+
+  .note.amber {
+    background: var(--amber-light);
+    color: var(--amber-dark);
+    border: 1px solid #fde68a;
+  }
+
+  .note.teal {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border: 1px solid #6ee7b7;
+  }
+
+  .note strong { font-weight: 500; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid #c8c0b4;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FEE TABLE */
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .fee-table tr { border-bottom: 1px solid var(--border); }
+  .fee-table tr:last-child { border-bottom: none; }
+
+  .fee-table td {
+    padding: 0.65rem 0;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-mid);
+  }
+
+  .fee-table td:last-child {
+    text-align: right;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 14px;
+  }
+
+  /* CONTACT FOOTER */
+  .contact-footer {
+    margin-top: 2.5rem;
+    background: var(--blue-deep);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .contact-item-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-item-value {
+    font-size: 15px;
+    font-weight: 400;
+    color: #ffffff;
+  }
+
+  .contact-closing {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+  }
+
+  /* DIVIDER */
+  .thin-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 2.5rem 1.5rem 2rem; }
+    .content { padding: 0 1.5rem 2.5rem; }
+    .logo-name { font-size: 32px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .contact-footer { grid-template-columns: 1fr; padding: 1.5rem; }
+    .header-top { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        <div class="logo-name">Morada Azul</div>
+        <div class="logo-sub">Campos do Jordão &nbsp;·&nbsp; Guia do Hóspede</div>
+      </div>
+      <div class="header-badge">campos do jordão / sp</div>
+    </div>
+    <div class="welcome-block">
+      <p class="welcome-text">Seja bem-vindo ao seu lar temporário. Preparamos este guia para que sua estadia seja tranquila, confortável e sem surpresas.</p>
+      <div class="address-line">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Rua Dr. José Cássio de Macedo Soares, 600 — Campos do Jordão/SP
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- CHEGADA -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#eff6ff;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <span class="section-title">Chegada</span>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#3b82f6;"></div>
+          <div>
+            <p class="card-title">Check-in autônomo</p>
+            <p class="card-text">O acesso à casa é independente. As instruções de portão, portas e alarme serão enviadas no dia da chegada, após a confirmação do horário estimado. Pedimos que o horário do anúncio seja respeitado — entradas fora do padrão devem ser solicitadas com antecedência.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#3b82f6;"></div>
+          <div>
+            <p class="card-title">Ao chegar</p>
+            <p class="card-text">Dê uma olhada ao redor e nos avise caso note algo quebrado ou fora do lugar. Se chegar tarde da noite, pode nos contatar na manhã seguinte. <strong>Qualquer dano identificado na chegada deve ser comunicado</strong> — isso te protege também.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A CASA -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ecfdf5;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <span class="section-title">A casa</span>
+      </div>
+
+      <div class="grid2">
+        <div class="info-tile">
+          <div class="info-tile-label">Wi-Fi</div>
+          <div class="info-tile-value">Rede: Edson</div>
+          <div class="info-tile-sub">Senha enviada separadamente</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-tile-label">Contato</div>
+          <div class="info-tile-value">(12) 99782-2380</div>
+          <div class="info-tile-sub">WhatsApp e ligações</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#f59e0b;"></div>
+          <div>
+            <p class="card-title">Aquecimento</p>
+            <p class="card-text">A casa dispõe de chuveiros elétricos com aquecimento central e aquecedores de ambiente. <strong>Desligue os aquecedores após o uso.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#ef4444;"></div>
+          <div>
+            <p class="card-title">Lareira e Fire Pit</p>
+            <p class="card-text">Disponíveis durante a estadia. Há uma taxa de lenha de <strong>R$ 150</strong> (PIX: 818.056.678-15). Lenha extra no terreno pode ser usada à vontade.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#64748b;"></div>
+          <div>
+            <p class="card-title">Churrasqueira</p>
+            <p class="card-text">Utilize <strong>apenas carvão</strong>. O uso de lenha, galhos ou outros materiais inflamáveis não é permitido.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#8b5cf6;"></div>
+          <div>
+            <p class="card-title">Adega</p>
+            <p class="card-text">A casa tem uma adega com vinhos à disposição. Os vinhos <strong>não estão incluídos na diária</strong> — o valor de cada garrafa está identificado ao lado da adega. Garrafas abertas ou retiradas são cobradas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#3b82f6;"></div>
+          <div>
+            <p class="card-title">Enxoval</p>
+            <p class="card-text">Por hóspede: 1 toalha de banho, 1 toalha de rosto e roupa de cama completa conforme a ocupação. Trocas extras ou itens adicionais não estão incluídos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-dot" style="background:#64748b;"></div>
+          <div>
+            <p class="card-title">Segurança</p>
+            <p class="card-text">A casa tem alarme externo (1 toque desliga / 2 toques liga) e câmeras exclusivamente nas áreas externas. Ao sair, certifique-se de que todas as portas e o portão estejam fechados e trancados.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note amber">
+        <strong>Fumo:</strong> não é permitido fumar dentro do imóvel. Fumar é permitido somente nas áreas externas, com portas e janelas fechadas.
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fef3c7;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <span class="section-title">Antes de sair</span>
+      </div>
+
+      <div class="card">
+        <ul class="checklist">
+          <li><div class="check-box"></div>Todo o lixo retirado e descartado no recipiente na frente da casa (dentro de saco de lixo fechado)</li>
+          <li><div class="check-box"></div>Louça lavada e cozinha organizada</li>
+          <li><div class="check-box"></div>Aquecedores, lareira, TVs e luzes desligados</li>
+          <li><div class="check-box"></div>Portas e portão fechados e trancados</li>
+          <li><div class="check-box"></div>Controles remotos devolvidos aos seus locais</li>
+        </ul>
+      </div>
+
+      <div class="note teal">
+        <strong>Lixo:</strong> todo o lixo dentro da casa — embalagens, restos de comida, lixo do banheiro — deve estar em saco de lixo antes de ir para a lixeira na frente do portão. Lixo solto é documentado e gera cobrança.
+      </div>
+    </div>
+
+    <!-- TAXAS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fef2f2;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <span class="section-title">Taxas adicionais</span>
+      </div>
+
+      <div class="card">
+        <table class="fee-table">
+          <tr><td>Taxa de lenha</td><td>R$ 150</td></tr>
+          <tr><td>Multa por descumprimento das regras de limpeza</td><td>A partir de R$ 300</td></tr>
+          <tr><td>Toalha danificada ou faltante</td><td>R$ 200 / unidade</td></tr>
+          <tr><td>Roupa de cama danificada ou faltante</td><td>R$ 300 / unidade</td></tr>
+          <tr><td>Uso indevido de churrasqueira ou lareira</td><td>Conforme avaliação</td></tr>
+          <tr><td>Adega</td><td>Valor por garrafa</td></tr>
+          <tr><td>Outros danos</td><td>Conforme avaliação</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONTATO -->
+    <div class="contact-footer">
+      <div>
+        <div class="contact-item-label">Telefone / WhatsApp</div>
+        <div class="contact-item-value">+55 (12) 99782-2380</div>
+      </div>
+      <div>
+        <div class="contact-item-label">E-mail</div>
+        <div class="contact-item-value">egonreis1@gmail.com</div>
+      </div>
+      <div class="contact-closing">
+        Agradecemos por escolher a Morada Azul. Uma avaliação faz toda a diferença para nós.
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
